@@ -1,27 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Redirecting...</title>
-    <!-- Default transparent 1x1 PNG; used if no icon param is given -->
-    <link id="favicon" rel="icon"
-          href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==">
+    <link id="favicon" rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==">
 </head>
 <body>
     <script>
-const p = new URLSearchParams(location.search);
-const url  = p.get('url');
-const icon = p.get('icon');
+    const p = new URLSearchParams(location.search);
+    const url  = p.get('url');
+    const icon = p.get('icon');
 
-if (!url) { document.body.innerText = 'Add ?url=...'; }
-else {
-  if (icon) {
-    const l = document.querySelector('link[rel="icon"]');
-    l.href = icon.startsWith('data:') ? icon : new URL(icon, location.origin).href;
-  }
-  setTimeout(() => location.href = url, 200);
-}
-</script>   
+    if (!url) { document.body.innerText = 'Add ?url=...'; }
+    else {
+        if (icon) {
+            const l = document.querySelector('link[rel="icon"]');
+            l.href = icon.startsWith('data:') ? icon : new URL(icon, location.origin).href;
+        }
+        setTimeout(() => location.replace(url), 200);
+    }
+    </script>
 </body>
 </html>   
