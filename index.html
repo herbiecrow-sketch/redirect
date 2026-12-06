@@ -10,30 +10,18 @@
 </head>
 <body>
     <script>
-        // 1. Parse ?url= and &icon=
-        const params = new URLSearchParams(location.search);
-        const url  = params.get('url');
-        const icon = params.get('icon');
+const p = new URLSearchParams(location.search);
+const url  = p.get('url');
+const icon = p.get('icon');
 
-        // 2. If no url, show a hint and stop
-        if (!url) {
-            document.body.innerText = 'Add ?url=https://example.com/ to the URL';
-            document.title = 'Configure redirection';
-            return;
-        }
-
-        // 3. Apply the custom favicon (data URI strongly preferred for Brave)
-        const faviconEl = document.querySelector('link[rel="icon"]');
-        if (icon) faviconEl.href = icon;
-
-        // 4. Small delay so the browser caches the icon before navigating away
-        const sleep = ms => new Promise(r => setTimeout(r, ms));
-
-        // 5. Redirect
-        (async () => {
-            await sleep(200);
-            window.location.href = url;
-        })();
-    </script>
+if (!url) { document.body.innerText = 'Add ?url=...'; }
+else {
+  if (icon) {
+    const l = document.querySelector('link[rel="icon"]');
+    l.href = icon.startsWith('data:') ? icon : new URL(icon, location.origin).href;
+  }
+  setTimeout(() => location.href = url, 200);
+}
+</script>   
 </body>
 </html>   
